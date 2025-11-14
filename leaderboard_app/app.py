@@ -221,7 +221,8 @@ elif selection == ADD_PARTICIPANT_OPTION:
         else:
             st.session_state["extra_participants"].append({"name": new_name.strip(), "document": new_doc.strip()})
             st.success(f"{new_name} agregado a la lista.")
-            st.experimental_rerun()
+            # Streamlit >=1.29 recomienda usar st.rerun() en lugar de experimental_rerun
+            st.rerun()
 else:
     selected_participant = participants_map[selection]
 
